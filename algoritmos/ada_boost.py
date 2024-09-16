@@ -1,9 +1,9 @@
-import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.ensemble import AdaBoostClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import classification_report, accuracy_score, confusion_matrix
+import pandas as pd
 
 # Carregar os dados
 data_false = pd.read_csv('archive/BuzzFeed_fake_news_content.csv')
