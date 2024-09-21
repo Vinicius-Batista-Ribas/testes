@@ -9,20 +9,12 @@ from tensorflow.keras.preprocessing.text import Tokenizer
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 
 # Carregar os datasets de fake e true news
-data_false = pd.read_csv('./archive/BuzzFeed_fake_news_content.csv')
-data_true = pd.read_csv('./archive/BuzzFeed_real_news_content.csv')
-
-# Adicionar rótulos: 1 para notícias verdadeiras, 0 para falsas
-data_true['label'] = 1
-data_false['label'] = 0
-
-# Concatenar os dois datasets
-data_complete = pd.concat([data_false, data_true], ignore_index=True)
+df = pd.read_csv('./archive/dataset.csv')
 
 # Pre-processamento
 # Para simplificar, usamos apenas a coluna 'text' para análise de conteúdo
-texts = data_complete['text'].astype(str).values  # Converter o conteúdo de texto em strings
-labels = data_complete['label'].values  # Usar a coluna de rótulo
+texts = df['preprocessed_news'].astype(str).values  # Converter o conteúdo de texto em strings
+labels = df['label'].values  # Usar a coluna de rótulo
 
 # Tokenização e padronização
 max_words = 5000  # Limitar o número de palavras a serem consideradas no vocabulário
@@ -50,7 +42,7 @@ model.add(Dense(1, activation='sigmoid'))  # Camada de saída para classificaç�
 model.compile(loss='binary_crossentropy', optimizer=Adam(learning_rate=0.001), metrics=['accuracy'])
 
 # Treinamento
-history = model.fit(X_train, y_train, epochs=20, batch_size=64, validation_data=(X_test, y_test), verbose=1)
+history = model.fit(X_train, y_train, epochs=3, batch_size=64, validation_data=(X_test, y_test), verbose=1)
 
 # Avaliação
 loss, accuracy = model.evaluate(X_test, y_test)
