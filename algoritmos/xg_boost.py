@@ -1,59 +1,51 @@
 import pandas as pd
 import xgboost as xgb
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.model_selection import train_test_split, RandomizedSearchCV
 from sklearn.metrics import classification_report, accuracy_score, confusion_matrix
 
-# Carregar os dados
-data_false = pd.read_csv('./archive/BuzzFeed_fake_news_content.csv')
-data_true = pd.read_csv('./archive/BuzzFeed_real_news_content.csv')
+# Carregar os datasets de fake e true news
+df = pd.read_csv('./archive/dataset.csv')
 
-# Adicionar rótulos
-data_true['label'] = 1
-data_false['label'] = 0
-
-# Combinar os dados
-data_complete = pd.concat([data_false, data_true], ignore_index=True)
-
-# Preparar os dados
-text_data = data_complete['text']
-y = data_complete['label']
+# Pré-processamento
+texts = df['preprocessed_news'].astype(str).values  # Converter o conteúdo de texto em strings
+labels = df['label'].values  # Usar a coluna de rótulo
 
 # Vetorizar os dados com TF-IDF
-vectorizer = TfidfVectorizer(max_features=5000)
-X = vectorizer.fit_transform(text_data)
+vectorizer = TfidfVectorizer(max_features=3000)  # Reduzido de 5000 para 3000
+X = vectorizer.fit_transform(texts)
 
-# Dividir os dados em treino e teste
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=62)
+# Divisão dos dados em treino e teste
+X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.2, random_state=42)
 
 # Definir o modelo XGBoost
-xgb_model = xgb.XGBClassifier(eval_metric='logloss', random_state=62)
+xgb_model = xgb.XGBClassifier(eval_metric='logloss', random_state=62, tree_method='hist')  # Usando tree_method='hist'
 
-# Definir a grid de parâmetros para o GridSearchCV
-param_grid = {
-    'n_estimators': [100, 200, 300],
-    'learning_rate': [0.01, 0.1, 0.2],
-    'max_depth': [3, 5, 7],
-    'subsample': [0.8, 0.9, 1.0],
-    'colsample_bytree': [0.8, 0.9, 1.0]
+# Definir a grid de parâmetros para o RandomizedSearchCV
+param_dist = {
+    'n_estimators': [50, 100],  # Reduzido para 50 e 100
+    'learning_rate': [0.01, 0.1],
+    'max_depth': [3, 4],  # Reduzido
+    'subsample': [0.8, 0.9],
+    'colsample_bytree': [0.8, 0.9]
 }
 
-# Configurar o GridSearchCV
-grid_search = GridSearchCV(estimator=xgb_model, param_grid=param_grid, scoring='accuracy', cv=5, verbose=2, n_jobs=-1)
+# Configurar o RandomizedSearchCV
+random_search = RandomizedSearchCV(estimator=xgb_model, param_distributions=param_dist, scoring='accuracy', cv=3, verbose=2, n_jobs=-1, n_iter=10)  # n_iter=10 para amostrar 10 combinações
 
-# Treinar o modelo com GridSearchCV
-grid_search.fit(X_train, y_train)
+# Treinar o modelo com RandomizedSearchCV
+random_search.fit(X_train, y_train)
 
 # Melhor combinação de hiperparâmetros
-print("Melhores parâmetros encontrados:", grid_search.best_params_)
+print("Melhores parâmetros encontrados:", random_search.best_params_)
 
 # Prever com o melhor modelo
-best_model = grid_search.best_estimator_
+best_model = random_search.best_estimator_
 y_pred = best_model.predict(X_test)
 
 # Avaliar o modelo
-print("XGBoost Accuracy:", accuracy_score(y_test, y_pred))
-print("XGBoost Classification Report:")
+print("Acurácia do XGBoost:", accuracy_score(y_test, y_pred))
+print("Relatório de Classificação do XGBoost:")
 print(classification_report(y_test, y_pred))
-print("Confusion Matrix:")
+print("Matriz de Confusão:")
 print(confusion_matrix(y_test, y_pred))
