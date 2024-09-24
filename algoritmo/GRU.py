@@ -1,34 +1,4 @@
 import numpy as np
-"""
-Este script implementa um modelo de Rede Neural Recorrente (RNN) utilizando a unidade GRU (Gated Recurrent Unit) para processamento de texto.
-
-O script realiza as seguintes etapas:
-1. Importação das bibliotecas necessárias.
-2. Definição de um conjunto de sentenças de exemplo.
-3. Definição dos parâmetros para tokenização e padding.
-4. Tokenização das sentenças e conversão para sequências numéricas.
-5. Padding das sequências para um comprimento fixo.
-6. Definição de rótulos de saída de exemplo.
-7. Construção do modelo sequencial com camadas Embedding, GRU e Dense.
-8. Compilação do modelo com a função de perda 'binary_crossentropy' e o otimizador 'adam'.
-9. Treinamento do modelo com os dados de entrada e rótulos.
-10. Exibição do resumo do modelo.
-
-Parâmetros:
-- vocab_size (int): Tamanho do vocabulário.
-- embedding_dim (int): Dimensão dos embeddings.
-- max_length (int): Comprimento máximo das sequências.
-- trunc_type (str): Tipo de truncamento das sequências.
-- padding_type (str): Tipo de padding das sequências.
-- oov_tok (str): Token para palavras fora do vocabulário.
-
-Entradas:
-- sentences (list): Lista de sentenças de exemplo.
-- labels (numpy array): Array de rótulos de saída de exemplo.
-
-Saídas:
-- Resumo do modelo treinado.
-"""
 import tensorflow as tf
 from tensorflow.keras.preprocessing.text import Tokenizer
 from tensorflow.keras.preprocessing.sequence import pad_sequences
@@ -36,12 +6,12 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Embedding, GRU, Dense
 import pandas as pd
 
-# Dados de exemplo
 # Carregar o dataset
 dataset_path = 'dataset/dataset.csv'
 df = pd.read_csv(dataset_path)
-print(df)
-# Assumindo que o dataset tem colunas 'sentence' e 'label'
+# print(df)
+
+# Assumindo as colunas
 sentences = df['preprocessed_news'].tolist()
 labels = df['label'].values
 
@@ -71,6 +41,16 @@ model = Sequential([
     Dense(24, activation='relu'),
     Dense(1, activation='sigmoid')
 ])
+"""
+Construção do modelo de rede neural sequencial usando Keras.
+
+O modelo consiste nas seguintes camadas:
+1. Embedding: Converte índices de palavras em vetores densos de dimensão fixa, útil para processamento de texto.
+2. GRU (32, return_sequences=True): Camada GRU com 32 unidades que retorna a sequência completa de saídas, capturando dependências temporais.
+3. GRU (32): Outra camada GRU com 32 unidades, mas retorna apenas a última saída da sequência.
+4. Dense (24, activation='relu'): Camada densa com 24 unidades e função de ativação ReLU, introduzindo não-linearidade.
+5. Dense (1, activation='sigmoid'): Camada de saída com uma unidade e função de ativação sigmoid, adequada para classificação binária.
+"""
 
 # Compilação do modelo
 model.compile(loss='binary_crossentropy', optimizer='adam', metrics=['accuracy'])
