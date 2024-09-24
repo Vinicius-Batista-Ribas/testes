@@ -7,13 +7,13 @@ from tensorflow.keras.layers import Embedding, GRU, Dense
 import pandas as pd
 
 # Carregar o dataset
-dataset_path = 'dataset/dataset.csv'
+dataset_path = 'dataset/dataset_200_palavras.csv'
 df = pd.read_csv(dataset_path)
 # print(df)
 
 # Assumindo as colunas
-sentences = df['preprocessed_news'].tolist()
-labels = df['label'].values
+sentences = df['text'].tolist()
+labels = df['fake_news'].values
 
 # Parâmetros
 vocab_size = 1000
@@ -31,7 +31,7 @@ sequences = tokenizer.texts_to_sequences(sentences)
 padded = pad_sequences(sequences, maxlen=max_length, padding=padding_type, truncating=trunc_type)
 
 # Dados de saída de exemplo (ajustado para corresponder ao número de amostras)
-labels = df['label'].values
+labels = df['fake_news'].values
 
 # Construção do modelo
 model = Sequential([
