@@ -1,7 +1,6 @@
 import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import MinMaxScaler
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense, LSTM, Embedding, SpatialDropout1D
 from tensorflow.keras.optimizers import Adam
@@ -42,7 +41,7 @@ model.add(Dense(1, activation='sigmoid'))  # Camada de saída para classificaç�
 model.compile(loss='binary_crossentropy', optimizer=Adam(learning_rate=0.001), metrics=['accuracy'])
 
 # Treinamento
-history = model.fit(X_train, y_train, epochs=3, batch_size=64, validation_data=(X_test, y_test), verbose=1)
+history = model.fit(X_train, y_train, epochs=80, batch_size=64, validation_data=(X_test, y_test), verbose=1)
 
 # Avaliação
 loss, accuracy = model.evaluate(X_test, y_test)

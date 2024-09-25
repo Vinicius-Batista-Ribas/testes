@@ -1,0 +1,27 @@
+SVM: 
+    Acuracia média: 0.95625 
+OBS: 
+    Foram feitos 3 testes e os 3 apresentaram a mesma acuracia.
+---------------------------------------------------------------------------------
+LSTM:
+    Foi compilado o codigo 3x e avaliado o aumento das epocas:
+    5 epocas -> média = 0.912
+    10 epocas -> média = 0.912
+    20 epocas -> média = 0.905
+    30 epocas -> média = 0.916
+OBS:
+    Nota-se que não importa as epocas, a média vai ser em torno de 0.905 a 0.916
+---------------------------------------------------------------------------------
+GRU:
+    Foi compilado o codigo 3x e avaliado o aumento das epocas:
+    5 epocas -> 0.850
+    10 epocas -> 0.870
+    20 epocas -> 0.878
+    30 epocas -> 0.872
+OBS:
+    Nota-se que o modelo mantem a acuracia sempre entre 0.850 a 0.878
+---------------------------------------------------------------------------------
+XG-boost:
+    Acuracia média: 0.954
+OBS:
+    Foram feitos 3 testes e as acuracias oscilaram.
