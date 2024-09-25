@@ -61,6 +61,6 @@ class TestGRUModel(unittest.TestCase):
         loss, accuracy = model.evaluate(self.X_val, self.y_val)
         print(f'Acurácia após 30 épocas: {accuracy * 100:.2f}%')
         self.assertGreater(accuracy, 0.8)  # Exemplo de verificação de acurácia mínima
-
+# corrigir o código para passar o parametro de epocas e depois plotar o grafico
 if __name__ == '__main__':
     unittest.main()
