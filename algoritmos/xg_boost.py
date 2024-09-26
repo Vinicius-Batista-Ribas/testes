@@ -7,14 +7,14 @@ from sklearn.metrics import classification_report, accuracy_score, confusion_mat
 # Carregar os datasets de fake e true news
 df = pd.read_csv('./archive/dataset.csv')
 
-# Pré-processamento
+# Pré-processamento (garante que o modelo receba dados limpos)
 texts = df['preprocessed_news'].astype(str).values  # Converter o conteúdo de texto em strings
 labels = df['label'].values  # Usar a coluna de rótulo
 #df['preprocessed_news']: Acessa a coluna do DataFrame que contém as notícias já pré-processadas (ou seja, tratadas para remover elementos desnecessários e formatadas de maneira adequada).
 #.astype(str): Converte cada entrada dessa coluna em uma string, garantindo que todos os dados sejam do tipo string, o que é importante para as operações de vetorização que virão a seguir.
 #.values: Extrai os dados em forma de array NumPy, que será utilizado posteriormente.
 
-# Vetorizar/Tokenizar os dados com TF-IDF
+# Vetorizar/Tokenizar os dados com TF-IDF (Essa técnica transforma o conjunto de textos em representações numéricas que o modelo pode entender, facilitando a análise e a classificação)
 vectorizer = TfidfVectorizer(max_features=3000)
 X = vectorizer.fit_transform(texts)
 #Calcula a importância de cada termo em relação ao conjunto de documentos, equilibrando a frequência do termo no documento (TF) e sua raridade no conjunto total (IDF).
@@ -25,7 +25,7 @@ X = vectorizer.fit_transform(texts)
     ##Colunas: Correspondem aos 3000 termos mais relevantes.
     ##Valores: Representam a importância de cada termo na respectiva notícia, segundo o cálculo TF-IDF.
 
-# Divisão dos dados em treino e teste
+# Divisão dos dados em treino e teste (garante que os modelos sejam avaliados de maneira eficaz)
 X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.2, random_state=42)
 #X: Matriz de características (representações numéricas das notícias).
 #labels: Vetor de rótulos (verdadeiro ou falso para cada notícia).
@@ -44,7 +44,7 @@ xgb_model = xgb.XGBClassifier(eval_metric='logloss', random_state=62, tree_metho
     ##random_state=62: Garante a reprodutibilidade dos resultados, permitindo que a inicialização do modelo e a divisão dos dados sejam feitas da mesma maneira em cada execução.
     ##tree_method='hist': Este parâmetro especifica o método de construção da árvore. O método 'hist' é uma abordagem eficiente que utiliza histogramas para acelerar a construção das árvores, especialmente útil em conjuntos de dados grandes.
 
-# Definir a grid de parâmetros para o RandomizedSearchCV
+# Definir a grid de parâmetros para o RandomizedSearchCV (facilita a busca por configurações ótimas, aumentando a eficácia e robustez do modelo.)
 param_dist = {
     'n_estimators': [50, 100], #Número de árvores a serem construídas no modelo (50 ou 100).
     'learning_rate': [0.01, 0.1], #Taxa de aprendizado que controla a contribuição de cada árvore na previsão (0.01 ou 0.1). 
@@ -53,7 +53,7 @@ param_dist = {
     'colsample_bytree': [0.8, 0.9] #Proporção de recursos (features) a serem utilizados por árvore (0.8 ou 0.9), que também reduz overfitting.
 }
 
-# Configurar o RandomizedSearchCV
+# Configurar o RandomizedSearchCV (para otimizar o desempenho do XGboost)
 random_search = RandomizedSearchCV(estimator=xgb_model, param_distributions=param_dist, scoring='accuracy', cv=3, verbose=2, n_jobs=-1, n_iter=10)
 #stimator=xgb_model: Especifica o modelo que será otimizado, que neste caso é o classificador XGBoost previamente definido.
 #param_distributions=param_dist: Indica o dicionário de hiperparâmetros que será utilizado para a busca, onde várias combinações dos hiperparâmetros serão testadas.
@@ -90,3 +90,4 @@ print("Relatório de Classificação do XGBoost:")
 print(classification_report(y_test, y_pred))
 print("Matriz de Confusão:")
 print(confusion_matrix(y_test, y_pred))
+
