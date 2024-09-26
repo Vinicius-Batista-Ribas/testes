@@ -2,7 +2,7 @@ import pandas as pd
 import xgboost as xgb
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import train_test_split, RandomizedSearchCV
-from sklearn.metrics import classification_report, accuracy_score, confusion_matrix
+from sklearn.metrics import classification_report, accuracy_score, confusion_matrix, precision_score, recall_score
 
 # Carregar os datasets de fake e true news
 df = pd.read_csv('./archive/dataset.csv')
@@ -90,7 +90,9 @@ conf_matrix = confusion_matrix(y_test, y_pred)
 TN, FP, FN, TP = conf_matrix.ravel()
 
 # Avaliar o modelo
-print("Acurácia do XGBoost:", accuracy_score(y_test, y_pred))
+print("Acurácia:", accuracy_score(y_test, y_pred))
+print("Recall:", recall_score(y_test, y_pred))
+print("Precisão:", precision_score(y_test, y_pred))
 print("Relatório de Classificação do XGBoost:")
 print(classification_report(y_test, y_pred))
 print("Matriz de Confusão:")
