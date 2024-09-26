@@ -84,10 +84,20 @@ y_pred = best_model.predict(X_test)
     ##y_pred é um array que armazena as previsões feitas pelo modelo para o conjunto de teste, indicando se cada notícia é classificada como verdadeira ou falsa.
 
 
+conf_matrix = confusion_matrix(y_test, y_pred)
+
+# Extraindo os valores da matriz de confusão
+TN, FP, FN, TP = conf_matrix.ravel()
+
 # Avaliar o modelo
 print("Acurácia do XGBoost:", accuracy_score(y_test, y_pred))
 print("Relatório de Classificação do XGBoost:")
 print(classification_report(y_test, y_pred))
 print("Matriz de Confusão:")
-print(confusion_matrix(y_test, y_pred))
+print(conf_matrix)
+print("Verdadeiros Positivos (TP):", TP)
+print("Falsos Negativos (FN):", FN)
+print("Falsos Positivos (FP):", FP)
+print("Verdadeiros Negativos (TN):", TN)
+
 
