@@ -1,1 +1,14 @@
-.env
+# Diretórios de cache e bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Diretórios de ambientes virtuais
+.venv/
+env/
+venv/
+
+# Arquivos e pastas de configuração do editor
+.vscode/
+.idea/
