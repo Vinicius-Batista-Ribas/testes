@@ -4,7 +4,7 @@ import tensorflow as tf
 from tensorflow.keras.layers import TextVectorization
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Embedding, GRU, Dense
-from sklearn.model_selectionai do vetorização e mais complexo import train_test_split
+from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report, accuracy_score, confusion_matrix
 
 # Carregar o dataset
