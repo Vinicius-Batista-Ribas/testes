@@ -8,7 +8,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import classification_report, accuracy_score, confusion_matrix
 
 # Carregar o dataset
-dataset_path = './pesquisa-joyce/dataset/dataset.csv'
+dataset_path = './archive/dataset.csv'
 df = pd.read_csv(dataset_path)
 
 # Pré-processamento
