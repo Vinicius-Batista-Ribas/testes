@@ -22,4 +22,4 @@ jobs:
 
             - name: Run GRU script
               run: |
-                  python /home/joyce/Documentos/TCC/pesquisa-joyce/algoritmo/GRU.py
+                  python pesquisa-joyce/algoritmo/GRU.py
