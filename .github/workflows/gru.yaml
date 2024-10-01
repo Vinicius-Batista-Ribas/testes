@@ -22,4 +22,4 @@ jobs:
 
             - name: Run GRU script
               run: |
-                  python algoritmo/GRU.py
+                  python algoritmo/gru/GRU.py
