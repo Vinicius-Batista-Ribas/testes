@@ -1,0 +1,34 @@
+name: LSTM Training Pipeline
+
+on: [push]
+
+jobs:
+    train_lstm:
+        runs-on: ubuntu-latest
+
+        steps:
+        - name: Checkout repository
+            uses: actions/checkout@v2
+
+        - name: Set up Python
+            uses: actions/setup-python@v2
+            with:
+                python-version: '3.8'
+
+        - name: Install dependencies
+            run: |
+                python -m pip install --upgrade pip
+                pip install pandas scikit-learn tensorflow matplotlib seaborn
+
+        - name: Run LSTM training script
+            run: |
+                python TCC/lstm/LSTM.py
+
+        - name: Upload results
+            uses: actions/upload-artifact@v2
+            with:
+                name: lstm-results
+                path: |
+                    lstm/lstm_results_3.txt
+                    lstm/confusion_matrix_*.png
+                    lstm/epochs_metrics_plot_2.png
