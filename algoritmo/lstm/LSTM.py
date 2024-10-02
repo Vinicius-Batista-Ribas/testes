@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import time
 from sklearn.model_selection import train_test_split
@@ -10,6 +11,9 @@ from tensorflow.keras.preprocessing.sequence import pad_sequences
 import matplotlib.pyplot as plt
 from sklearn.metrics import confusion_matrix
 import seaborn as sns
+
+# Criar o diretório 'lstm' se ele não existir
+os.makedirs('lstm', exist_ok=True)
 
 # Carregar os datasets de fake e true news
 df = pd.read_csv('./archive/dataset.csv')
