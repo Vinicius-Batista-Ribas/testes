@@ -115,10 +115,10 @@ for epocas in epochs_list:
             file.write("\n")
 
     # Média das métricas após todas as repetições para as épocas atuais
-    avg_accuracy /= 10
-    avg_precision /= 10
-    avg_recall /= 10
-    avg_f1 /= 10
+    avg_accuracy /= 5
+    avg_precision /= 5
+    avg_recall /= 5
+    avg_f1 /= 5
 
     # Coletar as médias das métricas para esta quantidade de épocas
     accuracy_epochs.append(avg_accuracy)
