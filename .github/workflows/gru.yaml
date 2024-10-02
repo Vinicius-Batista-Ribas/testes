@@ -30,7 +30,7 @@ jobs:
           run: python algoritmo/gru/GRU.py
 
         - name: Upload results
-          uses: actions/upload-artifact@v2
+          uses: actions/upload-artifact@v3
           with:
               name: gru-results
               path: gru_results/
