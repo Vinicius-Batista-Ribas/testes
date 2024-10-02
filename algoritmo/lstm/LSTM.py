@@ -8,6 +8,7 @@ from tensorflow.keras.layers import Dense, LSTM, Embedding, SpatialDropout1D
 from tensorflow.keras.optimizers import Adam
 from tensorflow.keras.preprocessing.text import Tokenizer
 from tensorflow.keras.preprocessing.sequence import pad_sequences
+from tensorflow.keras.callbacks import EarlyStopping
 import matplotlib.pyplot as plt
 from sklearn.metrics import confusion_matrix
 import seaborn as sns
@@ -41,6 +42,9 @@ precision_epochs = []
 recall_epochs = []
 f1_epochs = []
 
+# Early stopping callback
+early_stopping = EarlyStopping(monitor='val_loss', patience=3, restore_best_weights=True)
+
 # Repetir o treinamento e avaliação para diferentes quantidades de épocas
 for epocas in epochs_list:
     # Listas para armazenar as métricas em cada repetição para o número atual de épocas
@@ -59,7 +63,7 @@ for epocas in epochs_list:
     avg_f1 = 0
     total_time = 0
 
-    for i in range(15):
+    for i in range(5):  # Reduzir o número de repetições para 5
         # Construção do modelo LSTM (redefinido para cada repetição)
         model = Sequential()
         model.add(Embedding(max_words, 128, input_length=max_sequence_len))
@@ -74,7 +78,7 @@ for epocas in epochs_list:
         start_time = time.time()
         
         # Treinamento
-        history = model.fit(X_train, y_train, epochs=epocas, batch_size=64, validation_data=(X_test, y_test), verbose=1)
+        history = model.fit(X_train, y_train, epochs=epocas, batch_size=128, validation_data=(X_test, y_test), verbose=1, callbacks=[early_stopping])
         
         end_time = time.time()
 
@@ -111,10 +115,10 @@ for epocas in epochs_list:
             file.write("\n")
 
     # Média das métricas após todas as repetições para as épocas atuais
-    avg_accuracy /= 15
-    avg_precision /= 15
-    avg_recall /= 15
-    avg_f1 /= 15
+    avg_accuracy /= 10
+    avg_precision /= 10
+    avg_recall /= 10
+    avg_f1 /= 10
 
     # Coletar as médias das métricas para esta quantidade de épocas
     accuracy_epochs.append(avg_accuracy)

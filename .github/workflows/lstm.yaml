@@ -1,4 +1,4 @@
-name: Python application
+name: LSTM Model CI
 
 on:
   workflow_dispatch:
