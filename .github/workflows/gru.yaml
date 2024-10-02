@@ -27,7 +27,7 @@ jobs:
               pip install pandas scikit-learn tensorflow matplotlib seaborn
 
         - name: Run GRU script
-          run: python /home/joyce/Documentos/TCC/algoritmo/gru/GRU.py
+          run: python algoritmo/gru/GRU.py
 
         - name: Upload results
           uses: actions/upload-artifact@v2
