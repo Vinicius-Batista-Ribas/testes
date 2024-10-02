@@ -1,26 +1,36 @@
-name: GRU Model Training
+name: GRU Pipeline
 
 on:
-  workflow_dispatch:
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
 
 jobs:
-    train-gru-model:
+    run-gru:
         runs-on: ubuntu-latest
 
         steps:
-          - name: Checkout repository
-            uses: actions/checkout@v2
+        - name: Checkout repository
+          uses: actions/checkout@v2
 
-          - name: Set up Python
-            uses: actions/setup-python@v2
-            with:
-                python-version: '3.8'
+        - name: Set up Python
+          uses: actions/setup-python@v2
+          with:
+              python-version: '3.8'
 
-          - name: Install dependencies
-            run: |
-                python -m pip install --upgrade pip
-                pip install pandas scikit-learn tensorflow matplotlib seaborn
+        - name: Install dependencies
+          run: |
+              python -m pip install --upgrade pip
+              pip install pandas scikit-learn tensorflow matplotlib seaborn
 
-          - name: Run GRU model training
-            run: |
-                python algoritmo/gru/GRU.py
+        - name: Run GRU script
+          run: python /home/joyce/Documentos/TCC/algoritmo/gru/GRU.py
+
+        - name: Upload results
+          uses: actions/upload-artifact@v2
+          with:
+              name: gru-results
+              path: gru_results/
