@@ -23,13 +23,13 @@ jobs:
 
           - name: Run LSTM script
             run: |
-                python /home/joyce/Documentos/TCC/algoritmo/lstm/LSTM.py
+                python algoritmo/lstm/LSTM.py
 
           - name: Upload results
             uses: actions/upload-artifact@v2
             with:
                 name: lstm-results
                 path: |
-                    /home/joyce/Documentos/TCC/algoritmo/lstm/lstm_results_3.txt
-                    /home/joyce/Documentos/TCC/algoritmo/lstm/confusion_matrix_*.png
-                    /home/joyce/Documentos/TCC/algoritmo/lstm/epochs_metrics_plot_2.png
+                    algoritmo/lstm/lstm_results_3.txt
+                    algoritmo/lstm/confusion_matrix_*.png
+                    algoritmo/lstm/epochs_metrics_plot_2.png
