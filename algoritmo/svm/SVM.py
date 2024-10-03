@@ -1,6 +1,7 @@
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import train_test_split
-from sklearn.naive_bayes import MultinomialNB
+from sklearn.model_selection import train_test_split, RandomizedSearchCV
+from sklearn.metrics import confusion_matrix
 from sklearn.svm import SVC
 from sklearn.metrics import classification_report, accuracy_score
 import pandas as pd
@@ -13,17 +14,33 @@ df = pd.read_csv('./archive/dataset.csv')
 texts = df['preprocessed_news'].astype(str).values  # Converter o conteúdo de texto em strings
 labels = df['label'].values  # Usar a coluna de rótulo
 
-
-# Exemplo de vetorizar os dados com TF-IDF
+# Vetorizar os dados com TF-IDF
 vectorizer = TfidfVectorizer(max_features=5000)
-X = vectorizer.fit_transform(texts)  # text_data é a sua lista de textos
+X = vectorizer.fit_transform(texts)
 
 # Dividir os dados em treino e teste
 X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.2, random_state=62)
 
-# Treinar e avaliar o SVM
+# Parâmetros para otimização do SVM
+param_dist = {
+    'C': [0.1, 1, 10, 100],
+    'gamma': [1, 0.1, 0.01, 0.001],
+    'kernel': ['linear', 'rbf', 'poly', 'sigmoid']
+}
+
+# Configurar o RandomizedSearchCV para o SVM
 svm_model = SVC()
-svm_model.fit(X_train, y_train)
-y_pred_svm = svm_model.predict(X_test)
-print("SVM Accuracy:", accuracy_score(y_test, y_pred_svm))
+random_search = RandomizedSearchCV(estimator=svm_model, param_distributions=param_dist, scoring='accuracy', cv=3, verbose=2, n_jobs=-1, n_iter=10)
+random_search.fit(X_train, y_train)
+
+# Melhor modelo encontrado
+best_svm = random_search.best_estimator_
+
+# Fazer predições e avaliar o SVM otimizado
+y_pred_svm = best_svm.predict(X_test)
+print("Best SVM Accuracy:", accuracy_score(y_test, y_pred_svm))
 print(classification_report(y_test, y_pred_svm))
+
+# Matriz de confusão
+conf_matrix_svm = confusion_matrix(y_test, y_pred_svm)
+print("Confusion Matrix for SVM:\n", conf_matrix_svm)
