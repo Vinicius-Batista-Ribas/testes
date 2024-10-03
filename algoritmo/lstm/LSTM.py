@@ -160,6 +160,7 @@ plt.plot(epochs_list, accuracy_epochs, 'b', label='Acurácia')
 plt.xlabel('Épocas')
 plt.ylabel('Acurácia')
 plt.title('Acurácia vs Épocas')
+plt.grid(True)
 plt.legend()
 
 # Precisão vs. Épocas
@@ -168,6 +169,7 @@ plt.plot(epochs_list, precision_epochs, 'g', label='Precisão')
 plt.xlabel('Épocas')
 plt.ylabel('Precisão')
 plt.title('Precisão vs Épocas')
+plt.grid(True)
 plt.legend()
 
 # Recall vs. Épocas
@@ -176,6 +178,7 @@ plt.plot(epochs_list, recall_epochs, 'r', label='Recall')
 plt.xlabel('Épocas')
 plt.ylabel('Recall')
 plt.title('Recall vs Épocas')
+plt.grid(True)
 plt.legend()
 
 # F1-Score vs. Épocas
@@ -184,6 +187,7 @@ plt.plot(epochs_list, f1_epochs, 'm', label='F1-Score')
 plt.xlabel('Épocas')
 plt.ylabel('F1-Score')
 plt.title('F1-Score vs Épocas')
+plt.grid(True)
 plt.legend()
 
 # Ajustar layout
