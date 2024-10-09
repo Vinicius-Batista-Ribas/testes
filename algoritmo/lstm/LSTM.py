@@ -14,7 +14,7 @@ from sklearn.metrics import confusion_matrix
 import seaborn as sns
 
 # Criar o diretório 'lstm' se ele não existir
-os.makedirs('lstm', exist_ok=True)
+os.makedirs('algoritmo/lstm/lstm_plots', exist_ok=True)
 
 # Carregar os datasets de fake e true news
 df = pd.read_csv('./archive/dataset.csv')
@@ -36,7 +36,7 @@ X = pad_sequences(sequences, maxlen=max_sequence_len)
 X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.2, random_state=42)
 
 # Listas para armazenar as métricas para cada quantidade de épocas
-epochs_list = list(range(5, 55, 5))  # Lista com as diferentes quantidades de épocas a serem testadas (5, 10, 15,..., 50)
+epochs_list = list(range(5, 60, 5))  # Lista com as diferentes quantidades de épocas a serem testadas (5, 10, 15,..., 50)
 accuracy_epochs = []
 precision_epochs = []
 recall_epochs = []
@@ -45,68 +45,70 @@ f1_epochs = []
 # Early stopping callback
 early_stopping = EarlyStopping(monitor='val_loss', patience=3, restore_best_weights=True)
 
+with open("algoritmo/lstm/lstm_results_4.txt", "a") as file:
+
 # Repetir o treinamento e avaliação para diferentes quantidades de épocas
-for epocas in epochs_list:
-    # Listas para armazenar as métricas em cada repetição para o número atual de épocas
-    accuracy_list = []
-    precision_list = []
-    recall_list = []
-    f1_list = []
+    for epocas in epochs_list:
+        # Listas para armazenar as métricas em cada repetição para o número atual de épocas
+        accuracy_list = []
+        precision_list = []
+        recall_list = []
+        f1_list = []
 
-    # Acumular precisões e rótulos verdadeiros
-    y_true_acumu = []
-    y_pred_acumu = []  
+        # Acumular precisões e rótulos verdadeiros
+        y_true_acumu = []
+        y_pred_acumu = []  
 
-    avg_accuracy = 0
-    avg_precision = 0
-    avg_recall = 0
-    avg_f1 = 0
-    total_time = 0
+        avg_accuracy = 0
+        avg_precision = 0
+        avg_recall = 0
+        avg_f1 = 0
+        total_time = 0
 
-    for i in range(5):  # Reduzir o número de repetições para 5
-        # Construção do modelo LSTM (redefinido para cada repetição)
-        model = Sequential()
-        model.add(Embedding(max_words, 128, input_length=max_sequence_len))
-        model.add(SpatialDropout1D(0.2))  # Evitar overfitting
-        model.add(LSTM(128, return_sequences=False))  # Camada LSTM
-        model.add(Dense(64, activation='relu'))  # Camada densa totalmente conectada
-        model.add(Dense(1, activation='sigmoid'))  # Camada de saída para classificação binária
-        
-        # Compilar o modelo
-        model.compile(loss='binary_crossentropy', optimizer=Adam(learning_rate=0.001), metrics=['accuracy'])
-        # Calcular o tempo
-        start_time = time.time()
-        
-        # Treinamento
-        history = model.fit(X_train, y_train, epochs=epocas, batch_size=128, validation_data=(X_test, y_test), verbose=1, callbacks=[early_stopping])
-        
-        end_time = time.time()
+        for i in range(5):  # Reduzir o número de repetições para 5
+            # Construção do modelo LSTM (redefinido para cada repetição)
+            model = Sequential()
+            model.add(Embedding(max_words, 128, input_length=max_sequence_len))
+            model.add(SpatialDropout1D(0.2))  # Evitar overfitting
+            model.add(LSTM(128, return_sequences=False))  # Camada LSTM
+            model.add(Dense(64, activation='relu'))  # Camada densa totalmente conectada
+            model.add(Dense(1, activation='sigmoid'))  # Camada de saída para classificação binária
+            
+            # Compilar o modelo
+            model.compile(loss='binary_crossentropy', optimizer=Adam(learning_rate=0.001), metrics=['accuracy'])
+            # Calcular o tempo
+            start_time = time.time()
+            
+            # Treinamento
+            history = model.fit(X_train, y_train, epochs=epocas, batch_size=128, validation_data=(X_test, y_test), verbose=1, callbacks=[early_stopping])
+            
+            end_time = time.time()
 
-        # Avaliação no conjunto de teste
-        y_pred = (model.predict(X_test) > 0.5).astype("int32")
-        accuracy = model.evaluate(X_test, y_test, verbose=0)[1]
-        precision = precision_score(y_test, y_pred)
-        recall = recall_score(y_test, y_pred)
-        f1 = f1_score(y_test, y_pred)
+            # Avaliação no conjunto de teste
+            y_pred = (model.predict(X_test) > 0.5).astype("int32")
+            accuracy = model.evaluate(X_test, y_test, verbose=0)[1]
+            precision = precision_score(y_test, y_pred)
+            recall = recall_score(y_test, y_pred)
+            f1 = f1_score(y_test, y_pred)
 
-        # Acumular previsoes
-        y_true_acumu.extend(y_test)
-        y_pred_acumu.extend(y_pred) 
+            # Acumular previsoes
+            y_true_acumu.extend(y_test)
+            y_pred_acumu.extend(y_pred) 
 
-        # Coletar métricas
-        accuracy_list.append(accuracy)
-        precision_list.append(precision)
-        recall_list.append(recall)
-        f1_list.append(f1)
+            # Coletar métricas
+            accuracy_list.append(accuracy)
+            precision_list.append(precision)
+            recall_list.append(recall)
+            f1_list.append(f1)
 
-        total_time += ((end_time - start_time) / 60)
-        avg_accuracy += accuracy
-        avg_precision += precision
-        avg_recall += recall
-        avg_f1 += f1
+            total_time += ((end_time - start_time) / 60)
+            avg_accuracy += accuracy
+            avg_precision += precision
+            avg_recall += recall
+            avg_f1 += f1
 
-        # Salvar resultados em arquivo
-        with open("lstm/lstm_results_3.txt", "a") as file:
+            # Salvar resultados em arquivo
+            
             file.write("Épocas: {}, Repetição: {}\n".format(epocas, i+1))
             file.write("Acurácia: {:.3f}\n".format(accuracy))
             file.write("Precisão: {:.3f}\n".format(precision))
@@ -114,40 +116,38 @@ for epocas in epochs_list:
             file.write("F1-Score: {:.3f}\n".format(f1))
             file.write("\n")
 
-    # Média das métricas após todas as repetições para as épocas atuais
-    avg_accuracy /= 5
-    avg_precision /= 5
-    avg_recall /= 5
-    avg_f1 /= 5
+        # Média das métricas após todas as repetições para as épocas atuais
+        avg_accuracy /= 5
+        avg_precision /= 5
+        avg_recall /= 5
+        avg_f1 /= 5
 
-    # Coletar as médias das métricas para esta quantidade de épocas
-    accuracy_epochs.append(avg_accuracy)
-    precision_epochs.append(avg_precision)
-    recall_epochs.append(avg_recall)
-    f1_epochs.append(avg_f1)
+        # Coletar as médias das métricas para esta quantidade de épocas
+        accuracy_epochs.append(avg_accuracy)
+        precision_epochs.append(avg_precision)
+        recall_epochs.append(avg_recall)
+        f1_epochs.append(avg_f1)
 
-    # Gerar matriz de confusão
-    cm = confusion_matrix(y_true_acumu,y_pred_acumu)
+        # Gerar matriz de confusão
+        cm = confusion_matrix(y_true_acumu,y_pred_acumu)
 
-    # Plotar matriz confusão
-    plt.figure(figsize=(8,6))
-    sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', cbar=False)
-    plt.title('Matriz confusão - Épocas: {}'.format(epocas))
-    plt.xlabel('Predito')
-    plt.ylabel('Real')
-    plt.savefig('lstm/confusion_matrix_{}.png'.format(epocas))
-    # Mostrar o gráfico na tela (opcional)
-    
+        # # Plotar matriz confusão
+        # plt.figure(figsize=(8,6))
+        # sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', cbar=False)
+        # plt.title('Matriz confusão - Épocas: {}'.format(epocas))
+        # plt.xlabel('Predito')
+        # plt.ylabel('Real')
+        # plt.savefig('algoritmo/lstm/lstm_matriz_confusao/confusion_matrix_{}.png'.format(epocas))
+        # # Mostrar o gráfico na tela (opcional)
+        
 
 
-    # Salvar médias no arquivo de resultados
-    with open("lstm/lstm_results_3.txt", "a") as file:
+        # Salvar médias no arquivo de resultados
         file.write("Épocas: {}\n".format(epocas))
         file.write("Média de acurácia: {:.3f}\n".format(avg_accuracy))
         file.write("Média de precisão: {:.3f}\n".format(avg_precision))
         file.write("Média de recall: {:.3f}\n".format(avg_recall))
         file.write("Média de F1-Score: {:.3f}\n".format(avg_f1))
-
         file.write("Tempo total de treinamento: {:.2f} m\n".format(total_time))
         file.write("---------------------------------\n")
 
@@ -194,7 +194,7 @@ plt.legend()
 plt.tight_layout()
 
 # Salvar o gráfico em um arquivo PNG
-plt.savefig('lstm/epochs_metrics_plot_2.png')
+plt.savefig('algoritmo/lstm/lstm_plots/metrics_plot_6.png')
 
 # Mostrar o gráfico na tela (opcional)
 plt.show()
