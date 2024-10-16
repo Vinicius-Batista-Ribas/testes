@@ -37,8 +37,8 @@ X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.2, ra
 
 # Listas para armazenar as métricas para cada quantidade de épocas
 epochs_list = list(range(5, 60, 5))  # Lista com as diferentes quantidades de épocas a serem testadas (5, 10, 15,..., 50)
-testes = 1 # Numero de test tanto para o for quanto para a media
-saves = 6
+testes = 5 # Numero de test tanto para o for quanto para a media
+saves = 2 # Numero para salvar os valores
 
 
 accuracy_epochs = []
@@ -200,7 +200,7 @@ plt.legend()
 plt.tight_layout()
 
 # Salvar o gráfico em um arquivo PNG
-plt.savefig('algoritmo/lstm/lstm_plots/metrics_plot_6.png')
+plt.savefig(f'algoritmo/lstm/lstm_plots/metrics_plot_{saves}.png')
 
 # Mostrar o gráfico na tela (opcional)
 plt.show()

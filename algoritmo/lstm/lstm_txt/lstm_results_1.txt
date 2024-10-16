@@ -1,0 +1,407 @@
+Épocas: 5, Repetição: 1
+Acurácia: 0.930
+Precisão: 0.920
+Recall: 0.942
+F1-Score: 0.931
+
+Épocas: 5, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 5, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 5, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 5, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 5
+Média de acurácia: 0.929
+Média de precisão: 0.917
+Média de recall: 0.943
+Média de F1-Score: 0.930
+Tempo total de treinamento: 4.03 m
+---------------------------------
+Épocas: 10, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 10, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 10, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 10
+Média de acurácia: 0.928
+Média de precisão: 0.916
+Média de recall: 0.943
+Média de F1-Score: 0.929
+Tempo total de treinamento: 3.32 m
+---------------------------------
+Épocas: 15, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15
+Média de acurácia: 0.928
+Média de precisão: 0.917
+Média de recall: 0.943
+Média de F1-Score: 0.930
+Tempo total de treinamento: 3.34 m
+---------------------------------
+Épocas: 20, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 20, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 20, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 20, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 20, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 20
+Média de acurácia: 0.928
+Média de precisão: 0.916
+Média de recall: 0.943
+Média de F1-Score: 0.930
+Tempo total de treinamento: 3.34 m
+---------------------------------
+Épocas: 25, Repetição: 1
+Acurácia: 0.919
+Precisão: 0.920
+Recall: 0.920
+F1-Score: 0.920
+
+Épocas: 25, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 25, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 25, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 25, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 25
+Média de acurácia: 0.927
+Média de precisão: 0.917
+Média de recall: 0.939
+Média de F1-Score: 0.928
+Tempo total de treinamento: 3.52 m
+---------------------------------
+Épocas: 30, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 30, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 30, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30
+Média de acurácia: 0.928
+Média de precisão: 0.916
+Média de recall: 0.943
+Média de F1-Score: 0.929
+Tempo total de treinamento: 3.35 m
+---------------------------------
+Épocas: 35, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 35, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 35, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 35, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 35, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 35
+Média de acurácia: 0.928
+Média de precisão: 0.916
+Média de recall: 0.943
+Média de F1-Score: 0.929
+Tempo total de treinamento: 3.36 m
+---------------------------------
+Épocas: 40, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40
+Média de acurácia: 0.928
+Média de precisão: 0.917
+Média de recall: 0.943
+Média de F1-Score: 0.930
+Tempo total de treinamento: 3.53 m
+---------------------------------
+Épocas: 45, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 45, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 45, Repetição: 3
+Acurácia: 0.927
+Precisão: 0.916
+Recall: 0.940
+F1-Score: 0.928
+
+Épocas: 45, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 45, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 45
+Média de acurácia: 0.928
+Média de precisão: 0.916
+Média de recall: 0.943
+Média de F1-Score: 0.929
+Tempo total de treinamento: 3.36 m
+---------------------------------
+Épocas: 50, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 50, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.916
+Recall: 0.942
+F1-Score: 0.929
+
+Épocas: 50, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50
+Média de acurácia: 0.928
+Média de precisão: 0.916
+Média de recall: 0.943
+Média de F1-Score: 0.929
+Tempo total de treinamento: 3.38 m
+---------------------------------
+Épocas: 55, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 55, Repetição: 2
+Acurácia: 0.929
+Precisão: 0.918
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 55, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 55, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 55, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 55
+Média de acurácia: 0.928
+Média de precisão: 0.916
+Média de recall: 0.943
+Média de F1-Score: 0.929
+Tempo total de treinamento: 3.41 m
+---------------------------------
