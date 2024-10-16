@@ -49,7 +49,7 @@ f1_epochs = []
 # Early stopping callback
 early_stopping = EarlyStopping(monitor='val_loss', patience=3, restore_best_weights=True)
 
-with open(f"algoritmo/lstm/lstm_results_{saves}.txt", "a") as file:
+with open(f"algoritmo/lstm/lstm_txt/lstm_results_{saves}.txt", "a") as file:
 
 # Repetir o treinamento e avaliação para diferentes quantidades de épocas
     for epocas in epochs_list:
