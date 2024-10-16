@@ -37,6 +37,10 @@ X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.2, ra
 
 # Listas para armazenar as métricas para cada quantidade de épocas
 epochs_list = list(range(5, 60, 5))  # Lista com as diferentes quantidades de épocas a serem testadas (5, 10, 15,..., 50)
+testes = 1 # Numero de test tanto para o for quanto para a media
+saves = 6
+
+
 accuracy_epochs = []
 precision_epochs = []
 recall_epochs = []
@@ -45,7 +49,7 @@ f1_epochs = []
 # Early stopping callback
 early_stopping = EarlyStopping(monitor='val_loss', patience=3, restore_best_weights=True)
 
-with open("algoritmo/lstm/lstm_results_4.txt", "a") as file:
+with open(f"algoritmo/lstm/lstm_results_{saves}.txt", "a") as file:
 
 # Repetir o treinamento e avaliação para diferentes quantidades de épocas
     for epocas in epochs_list:
@@ -65,7 +69,7 @@ with open("algoritmo/lstm/lstm_results_4.txt", "a") as file:
         avg_f1 = 0
         total_time = 0
 
-        for i in range(5):  # Reduzir o número de repetições para 5
+        for i in range(testes):  # Reduzir o número de repetições para 5
             # Construção do modelo LSTM (redefinido para cada repetição)
             model = Sequential()
             model.add(Embedding(max_words, 128, input_length=max_sequence_len))
@@ -117,10 +121,10 @@ with open("algoritmo/lstm/lstm_results_4.txt", "a") as file:
             file.write("\n")
 
         # Média das métricas após todas as repetições para as épocas atuais
-        avg_accuracy /= 5
-        avg_precision /= 5
-        avg_recall /= 5
-        avg_f1 /= 5
+        avg_accuracy /= testes
+        avg_precision /= testes
+        avg_recall /= testes
+        avg_f1 /= testes
 
         # Coletar as médias das métricas para esta quantidade de épocas
         accuracy_epochs.append(avg_accuracy)
@@ -150,6 +154,8 @@ with open("algoritmo/lstm/lstm_results_4.txt", "a") as file:
         file.write("Média de F1-Score: {:.3f}\n".format(avg_f1))
         file.write("Tempo total de treinamento: {:.2f} m\n".format(total_time))
         file.write("---------------------------------\n")
+
+
 
 # Plotar gráficos para cada métrica vs. quantidade de épocas
 plt.figure(figsize=(12, 8))
