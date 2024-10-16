@@ -1,0 +1,78 @@
+Melhores parâmetros encontrados:
+{'subsample': 0.8, 'n_estimators': 300, 'max_depth': 4, 'learning_rate': 0.1, 'colsample_bytree': 0.8}
+
+Acurácia: 0.9583
+Recall: 0.9681
+Precisão: 0.9497
+F1-Score: 0.9588
+
+Matriz de Confusão:
+[[683  35]
+ [ 27 695]]
+
+Verdadeiros Positivos (TP): 695
+Falsos Negativos (FN): 27
+Falsos Positivos (FP): 35
+Verdadeiros Negativos (TN): 683
+
+Métricas para diferentes valores de n_estimators:
+n_estimators: 300
+Acurácia: 0.9604
+Recall: 0.9681
+Precisão: 0.9497
+F1-Score: 0.9588
+
+n_estimators: 250
+Acurácia: 0.9437
+Recall: 0.9695
+Precisão: 0.9511
+F1-Score: 0.9602
+
+n_estimators: 250
+Acurácia: 0.9590
+Recall: 0.9695
+Precisão: 0.9511
+F1-Score: 0.9602
+
+n_estimators: 100
+Acurácia: 0.9276
+Recall: 0.9695
+Precisão: 0.9524
+F1-Score: 0.9609
+
+n_estimators: 250
+Acurácia: 0.9437
+Recall: 0.9695
+Precisão: 0.9511
+F1-Score: 0.9602
+
+n_estimators: 150
+Acurácia: 0.9562
+Recall: 0.9695
+Precisão: 0.9524
+F1-Score: 0.9609
+
+n_estimators: 250
+Acurácia: 0.9580
+Recall: 0.9695
+Precisão: 0.9511
+F1-Score: 0.9602
+
+n_estimators: 300
+Acurácia: 0.9585
+Recall: 0.9681
+Precisão: 0.9497
+F1-Score: 0.9588
+
+n_estimators: 300
+Acurácia: 0.9455
+Recall: 0.9681
+Precisão: 0.9497
+F1-Score: 0.9588
+
+n_estimators: 300
+Acurácia: 0.9589
+Recall: 0.9681
+Precisão: 0.9497
+F1-Score: 0.9588
+

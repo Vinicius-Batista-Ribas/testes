@@ -1,10 +1,16 @@
+import os
 import pandas as pd
 import xgboost as xgb
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import train_test_split, RandomizedSearchCV
-from sklearn.metrics import accuracy_score, precision_score, recall_score, confusion_matrix
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
 import matplotlib.pyplot as plt
 import seaborn as sns
+
+# Criar pasta 'Resultados-XGBoost' se não existir
+output_dir = 'Resultados-XGBoost'
+if not os.path.exists(output_dir):
+    os.makedirs(output_dir)
 
 # Carregar os datasets de fake e true news
 df = pd.read_csv('./archive/dataset.csv')
@@ -51,6 +57,7 @@ TN, FP, FN, TP = conf_matrix.ravel()
 print("Acurácia:", accuracy_score(y_test, y_pred))
 print("Recall:", recall_score(y_test, y_pred))
 print("Precisão:", precision_score(y_test, y_pred))
+print("F1-Score:", f1_score(y_test, y_pred))
 print("Matriz de Confusão:")
 print(conf_matrix)
 print("Verdadeiros Positivos (TP):", TP)
@@ -63,21 +70,24 @@ n_estimators_list = random_search.cv_results_['param_n_estimators'].data
 accuracy_list = random_search.cv_results_['mean_test_score']
 recall_list = []
 precision_list = []
+f1_list = []
 
-# Calcular recall e precisão para cada valor de n_estimators
+# Calcular recall, precisão e F1-Score para cada valor de n_estimators
 for n in n_estimators_list:
     model = xgb.XGBClassifier(n_estimators=n, eval_metric='logloss', random_state=62, tree_method='hist')
     model.fit(X_train, y_train)
     y_pred = model.predict(X_test)
     recall_list.append(recall_score(y_test, y_pred))
     precision_list.append(precision_score(y_test, y_pred))
+    f1_list.append(f1_score(y_test, y_pred))
 
 # Criar um DataFrame com as métricas
 metrics_df = pd.DataFrame({
     'n_estimators': n_estimators_list,
     'accuracy': accuracy_list,
     'recall': recall_list,
-    'precision': precision_list
+    'precision': precision_list,
+    'f1_score': f1_list
 })
 
 # Gráfico de Acurácia
@@ -87,6 +97,8 @@ plt.title('Acurácia vs. n_estimators')
 plt.xlabel('n_estimators')
 plt.ylabel('Acurácia')
 plt.grid(True)
+# Salvar o gráfico como imagem
+plt.savefig(f'{output_dir}/grafico_acuracia.png')
 plt.show()
 
 # Gráfico de Recall
@@ -96,6 +108,8 @@ plt.title('Recall vs. n_estimators')
 plt.xlabel('n_estimators')
 plt.ylabel('Recall')
 plt.grid(True)
+# Salvar o gráfico como imagem
+plt.savefig(f'{output_dir}/grafico_recall.png')
 plt.show()
 
 # Gráfico de Precisão
@@ -105,4 +119,47 @@ plt.title('Precisão vs. n_estimators')
 plt.xlabel('n_estimators')
 plt.ylabel('Precisão')
 plt.grid(True)
+# Salvar o gráfico como imagem
+plt.savefig(f'{output_dir}/grafico_precisao.png')
 plt.show()
+
+# Gráfico de F1-Score
+plt.figure(figsize=(8, 6))
+sns.lineplot(data=metrics_df, x='n_estimators', y='f1_score', marker='o', color='red')
+plt.title('F1-Score vs. n_estimators')
+plt.xlabel('n_estimators')
+plt.ylabel('F1-Score')
+plt.grid(True)
+# Salvar o gráfico como imagem
+plt.savefig(f'{output_dir}/grafico_f1score.png')
+plt.show()
+
+# Salvar resultados e métricas em um arquivo de texto
+with open(f'{output_dir}/resultados_XGBoost.txt', 'w') as file:
+    # Salvar os melhores parâmetros encontrados
+    file.write("Melhores parâmetros encontrados:\n")
+    file.write(str(random_search.best_params_) + '\n\n')
+    
+    # Salvar as métricas de avaliação
+    file.write(f"Acurácia: {accuracy_score(y_test, y_pred):.4f}\n")
+    file.write(f"Recall: {recall_score(y_test, y_pred):.4f}\n")
+    file.write(f"Precisão: {precision_score(y_test, y_pred):.4f}\n")
+    file.write(f"F1-Score: {f1_score(y_test, y_pred):.4f}\n\n")
+    
+    # Salvar a matriz de confusão
+    file.write("Matriz de Confusão:\n")
+    file.write(str(conf_matrix) + '\n\n')
+    
+    file.write(f"Verdadeiros Positivos (TP): {TP}\n")
+    file.write(f"Falsos Negativos (FN): {FN}\n")
+    file.write(f"Falsos Positivos (FP): {FP}\n")
+    file.write(f"Verdadeiros Negativos (TN): {TN}\n\n")
+
+    # Salvar as métricas para cada valor de n_estimators
+    file.write("Métricas para diferentes valores de n_estimators:\n")
+    for i, n in enumerate(n_estimators_list):
+        file.write(f"n_estimators: {n}\n")
+        file.write(f"Acurácia: {accuracy_list[i]:.4f}\n")
+        file.write(f"Recall: {recall_list[i]:.4f}\n")
+        file.write(f"Precisão: {precision_list[i]:.4f}\n")
+        file.write(f"F1-Score: {f1_list[i]:.4f}\n\n")
