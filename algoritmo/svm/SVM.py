@@ -3,8 +3,10 @@ from sklearn.model_selection import train_test_split
 from sklearn.model_selection import train_test_split, RandomizedSearchCV
 from sklearn.metrics import confusion_matrix
 from sklearn.svm import SVC
-from sklearn.metrics import classification_report, accuracy_score
+from sklearn.metrics import classification_report, accuracy_score, confusion_matrix, precision_score, recall_score
+from sklearn.metrics import ConfusionMatrixDisplay
 import pandas as pd
+import matplotlib.pyplot as plt
 
 # Carregar os datasets de fake e true news
 df = pd.read_csv('./archive/dataset.csv')
@@ -15,7 +17,7 @@ texts = df['preprocessed_news'].astype(str).values  # Converter o conteúdo de t
 labels = df['label'].values  # Usar a coluna de rótulo
 
 # Vetorizar os dados com TF-IDF
-vectorizer = TfidfVectorizer(max_features=5000)
+vectorizer = TfidfVectorizer(max_features=3000)
 X = vectorizer.fit_transform(texts)
 
 # Dividir os dados em treino e teste
@@ -41,6 +43,25 @@ y_pred_svm = best_svm.predict(X_test)
 print("Best SVM Accuracy:", accuracy_score(y_test, y_pred_svm))
 print(classification_report(y_test, y_pred_svm))
 
-# Matriz de confusão
-conf_matrix_svm = confusion_matrix(y_test, y_pred_svm)
-print("Confusion Matrix for SVM:\n", conf_matrix_svm)
+# Melhor combinação de hiperparâmetros
+print("Melhores parâmetros encontrados:", random_search.best_params_)
+
+# Avaliar o modelo
+print("Acurácia:", accuracy_score(y_test, y_pred_svm))
+print("Recall:", recall_score(y_test, y_pred_svm))
+print("Precisão:", precision_score(y_test, y_pred_svm))
+
+# Matriz de Confusão
+conf_matrix = confusion_matrix(y_test, y_pred_svm)
+ConfusionMatrixDisplay.from_estimator(best_svm, X_test, y_test, cmap='Blues')
+plt.title('Matriz de Confusão')
+plt.show()
+
+# Extraindo os valores da matriz de confusão
+TN, FP, FN, TP = conf_matrix.ravel()
+print("Matriz de Confusão:")
+print(conf_matrix)
+print("Verdadeiros Positivos (TP):", TP)
+print("Falsos Negativos (FN):", FN)
+print("Falsos Positivos (FP):", FP)
+print("Verdadeiros Negativos (TN):", TN)
