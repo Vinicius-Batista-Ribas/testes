@@ -1,0 +1,1397 @@
+Épocas: 5, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.919
+Recall: 0.940
+F1-Score: 0.930
+
+Épocas: 5, Repetição: 2
+Acurácia: 0.930
+Precisão: 0.935
+Recall: 0.924
+F1-Score: 0.930
+
+Épocas: 5, Repetição: 3
+Acurácia: 0.935
+Precisão: 0.908
+Recall: 0.968
+F1-Score: 0.937
+
+Épocas: 5, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 5, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.919
+Recall: 0.940
+F1-Score: 0.930
+
+Épocas: 5, Repetição: 6
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 5, Repetição: 7
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 5, Repetição: 8
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 5, Repetição: 9
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 5, Repetição: 10
+Acurácia: 0.928
+Precisão: 0.920
+Recall: 0.939
+F1-Score: 0.929
+
+Épocas: 5, Repetição: 11
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 5, Repetição: 12
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 5, Repetição: 13
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 5, Repetição: 14
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 5, Repetição: 15
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 5, Repetição: 16
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 5, Repetição: 17
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 5, Repetição: 18
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 5, Repetição: 19
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 5, Repetição: 20
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 5
+Média Acurácia: 0.929
+Média Precisão: 0.917
+Média Recall: 0.943
+Média F1-Score: 0.930
+Tempo total: 14.87 min
+---------------------------------
+Épocas: 10, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.916
+Recall: 0.942
+F1-Score: 0.929
+
+Épocas: 10, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.916
+Recall: 0.942
+F1-Score: 0.929
+
+Épocas: 10, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 6
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 7
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 8
+Acurácia: 0.656
+Precisão: 0.952
+Recall: 0.330
+F1-Score: 0.490
+
+Épocas: 10, Repetição: 9
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 10
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 11
+Acurácia: 0.915
+Precisão: 0.922
+Recall: 0.906
+F1-Score: 0.914
+
+Épocas: 10, Repetição: 12
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 13
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 14
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 10, Repetição: 15
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 16
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 17
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 10, Repetição: 18
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 10, Repetição: 19
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 10, Repetição: 20
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 10
+Média Acurácia: 0.914
+Média Precisão: 0.918
+Média Recall: 0.911
+Média F1-Score: 0.907
+Tempo total: 13.63 min
+---------------------------------
+Épocas: 15, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 15, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15, Repetição: 6
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15, Repetição: 7
+Acurácia: 0.928
+Precisão: 0.916
+Recall: 0.942
+F1-Score: 0.929
+
+Épocas: 15, Repetição: 8
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15, Repetição: 9
+Acurácia: 0.925
+Precisão: 0.916
+Recall: 0.936
+F1-Score: 0.926
+
+Épocas: 15, Repetição: 10
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 15, Repetição: 11
+Acurácia: 0.928
+Precisão: 0.919
+Recall: 0.939
+F1-Score: 0.929
+
+Épocas: 15, Repetição: 12
+Acurácia: 0.926
+Precisão: 0.917
+Recall: 0.936
+F1-Score: 0.927
+
+Épocas: 15, Repetição: 13
+Acurácia: 0.918
+Precisão: 0.922
+Recall: 0.914
+F1-Score: 0.918
+
+Épocas: 15, Repetição: 14
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15, Repetição: 15
+Acurácia: 0.674
+Precisão: 0.960
+Recall: 0.364
+F1-Score: 0.528
+
+Épocas: 15, Repetição: 16
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 15, Repetição: 17
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15, Repetição: 18
+Acurácia: 0.928
+Precisão: 0.916
+Recall: 0.942
+F1-Score: 0.929
+
+Épocas: 15, Repetição: 19
+Acurácia: 0.928
+Precisão: 0.916
+Recall: 0.942
+F1-Score: 0.929
+
+Épocas: 15, Repetição: 20
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 15
+Média Acurácia: 0.915
+Média Precisão: 0.919
+Média Recall: 0.912
+Média F1-Score: 0.908
+Tempo total: 13.91 min
+---------------------------------
+Épocas: 20, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 20, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 20, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 20, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 20, Repetição: 5
+Acurácia: 0.927
+Precisão: 0.913
+Recall: 0.945
+F1-Score: 0.929
+
+Épocas: 20, Repetição: 6
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 20, Repetição: 7
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 20, Repetição: 8
+Acurácia: 0.928
+Precisão: 0.918
+Recall: 0.940
+F1-Score: 0.929
+
+Épocas: 20, Repetição: 9
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 20, Repetição: 10
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 20, Repetição: 11
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 20, Repetição: 12
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 20, Repetição: 13
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 20, Repetição: 14
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 20, Repetição: 15
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 20, Repetição: 16
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 20, Repetição: 17
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 20, Repetição: 18
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 20, Repetição: 19
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 20, Repetição: 20
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 20
+Média Acurácia: 0.928
+Média Precisão: 0.916
+Média Recall: 0.943
+Média F1-Score: 0.929
+Tempo total: 13.83 min
+---------------------------------
+Épocas: 25, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 25, Repetição: 2
+Acurácia: 0.926
+Precisão: 0.916
+Recall: 0.939
+F1-Score: 0.927
+
+Épocas: 25, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 25, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.916
+Recall: 0.942
+F1-Score: 0.929
+
+Épocas: 25, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 25, Repetição: 6
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 25, Repetição: 7
+Acurácia: 0.928
+Precisão: 0.916
+Recall: 0.942
+F1-Score: 0.929
+
+Épocas: 25, Repetição: 8
+Acurácia: 0.926
+Precisão: 0.918
+Recall: 0.936
+F1-Score: 0.927
+
+Épocas: 25, Repetição: 9
+Acurácia: 0.926
+Precisão: 0.917
+Recall: 0.938
+F1-Score: 0.927
+
+Épocas: 25, Repetição: 10
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 25, Repetição: 11
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 25, Repetição: 12
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 25, Repetição: 13
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 25, Repetição: 14
+Acurácia: 0.929
+Precisão: 0.921
+Recall: 0.939
+F1-Score: 0.930
+
+Épocas: 25, Repetição: 15
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 25, Repetição: 16
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 25, Repetição: 17
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 25, Repetição: 18
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 25, Repetição: 19
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 25, Repetição: 20
+Acurácia: 0.928
+Precisão: 0.916
+Recall: 0.942
+F1-Score: 0.929
+
+Épocas: 25
+Média Acurácia: 0.928
+Média Precisão: 0.916
+Média Recall: 0.942
+Média F1-Score: 0.929
+Tempo total: 13.90 min
+---------------------------------
+Épocas: 30, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 30, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30, Repetição: 6
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 30, Repetição: 7
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 30, Repetição: 8
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 30, Repetição: 9
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30, Repetição: 10
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30, Repetição: 11
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30, Repetição: 12
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30, Repetição: 13
+Acurácia: 0.926
+Precisão: 0.916
+Recall: 0.939
+F1-Score: 0.927
+
+Épocas: 30, Repetição: 14
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30, Repetição: 15
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30, Repetição: 16
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 30, Repetição: 17
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 30, Repetição: 18
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 30, Repetição: 19
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 30, Repetição: 20
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 30
+Média Acurácia: 0.928
+Média Precisão: 0.916
+Média Recall: 0.943
+Média F1-Score: 0.929
+Tempo total: 13.63 min
+---------------------------------
+Épocas: 35, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.916
+Recall: 0.942
+F1-Score: 0.929
+
+Épocas: 35, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 35, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 35, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 35, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 35, Repetição: 6
+Acurácia: 0.911
+Precisão: 0.928
+Recall: 0.892
+F1-Score: 0.910
+
+Épocas: 35, Repetição: 7
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 35, Repetição: 8
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 35, Repetição: 9
+Acurácia: 0.894
+Precisão: 0.930
+Recall: 0.852
+F1-Score: 0.889
+
+Épocas: 35, Repetição: 10
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 35, Repetição: 11
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 35, Repetição: 12
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 35, Repetição: 13
+Acurácia: 0.926
+Precisão: 0.916
+Recall: 0.939
+F1-Score: 0.927
+
+Épocas: 35, Repetição: 14
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 35, Repetição: 15
+Acurácia: 0.886
+Precisão: 0.925
+Recall: 0.841
+F1-Score: 0.881
+
+Épocas: 35, Repetição: 16
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 35, Repetição: 17
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 35, Repetição: 18
+Acurácia: 0.929
+Precisão: 0.918
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 35, Repetição: 19
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 35, Repetição: 20
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 35
+Média Acurácia: 0.923
+Média Precisão: 0.918
+Média Recall: 0.931
+Média F1-Score: 0.924
+Tempo total: 13.79 min
+---------------------------------
+Épocas: 40, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 40, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 40, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 6
+Acurácia: 0.929
+Precisão: 0.918
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 7
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 40, Repetição: 8
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 40, Repetição: 9
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 10
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 11
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 12
+Acurácia: 0.908
+Precisão: 0.927
+Recall: 0.885
+F1-Score: 0.906
+
+Épocas: 40, Repetição: 13
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 14
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 15
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 16
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 17
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 40, Repetição: 18
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 40, Repetição: 19
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40, Repetição: 20
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 40
+Média Acurácia: 0.927
+Média Precisão: 0.917
+Média Recall: 0.940
+Média F1-Score: 0.928
+Tempo total: 14.16 min
+---------------------------------
+Épocas: 45, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 45, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 45, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.916
+Recall: 0.942
+F1-Score: 0.929
+
+Épocas: 45, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 45, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 45, Repetição: 6
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 45, Repetição: 7
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 45, Repetição: 8
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 45, Repetição: 9
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 45, Repetição: 10
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 45, Repetição: 11
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 45, Repetição: 12
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 45, Repetição: 13
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 45, Repetição: 14
+Acurácia: 0.916
+Precisão: 0.924
+Recall: 0.907
+F1-Score: 0.915
+
+Épocas: 45, Repetição: 15
+Acurácia: 0.926
+Precisão: 0.921
+Recall: 0.932
+F1-Score: 0.926
+
+Épocas: 45, Repetição: 16
+Acurácia: 0.913
+Precisão: 0.927
+Recall: 0.896
+F1-Score: 0.911
+
+Épocas: 45, Repetição: 17
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 45, Repetição: 18
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 45, Repetição: 19
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 45, Repetição: 20
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 45
+Média Acurácia: 0.927
+Média Precisão: 0.917
+Média Recall: 0.938
+Média F1-Score: 0.928
+Tempo total: 13.73 min
+---------------------------------
+Épocas: 50, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 50, Repetição: 2
+Acurácia: 0.585
+Precisão: 0.977
+Recall: 0.177
+F1-Score: 0.300
+
+Épocas: 50, Repetição: 3
+Acurácia: 0.853
+Precisão: 0.929
+Recall: 0.766
+F1-Score: 0.840
+
+Épocas: 50, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 50, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 50, Repetição: 6
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50, Repetição: 7
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50, Repetição: 8
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50, Repetição: 9
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50, Repetição: 10
+Acurácia: 0.807
+Precisão: 0.946
+Recall: 0.652
+F1-Score: 0.772
+
+Épocas: 50, Repetição: 11
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 50, Repetição: 12
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50, Repetição: 13
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50, Repetição: 14
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 50, Repetição: 15
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50, Repetição: 16
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50, Repetição: 17
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50, Repetição: 18
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50, Repetição: 19
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50, Repetição: 20
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 50
+Média Acurácia: 0.901
+Média Precisão: 0.921
+Média Recall: 0.882
+Média F1-Score: 0.886
+Tempo total: 13.64 min
+---------------------------------
+Épocas: 55, Repetição: 1
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 55, Repetição: 2
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 55, Repetição: 3
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 55, Repetição: 4
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 55, Repetição: 5
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 55, Repetição: 6
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 55, Repetição: 7
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 55, Repetição: 8
+Acurácia: 0.531
+Precisão: 0.516
+Recall: 1.000
+F1-Score: 0.681
+
+Épocas: 55, Repetição: 9
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 55, Repetição: 10
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 55, Repetição: 11
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 55, Repetição: 12
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 55, Repetição: 13
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 55, Repetição: 14
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 55, Repetição: 15
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 55, Repetição: 16
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 55, Repetição: 17
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 55, Repetição: 18
+Acurácia: 0.928
+Precisão: 0.915
+Recall: 0.943
+F1-Score: 0.929
+
+Épocas: 55, Repetição: 19
+Acurácia: 0.928
+Precisão: 0.917
+Recall: 0.943
+F1-Score: 0.930
+
+Épocas: 55, Repetição: 20
+Acurácia: 0.548
+Precisão: 0.526
+Recall: 0.996
+F1-Score: 0.688
+
+Épocas: 55
+Média Acurácia: 0.889
+Média Precisão: 0.877
+Média Recall: 0.949
+Média F1-Score: 0.905
+Tempo total: 13.62 min
+---------------------------------
