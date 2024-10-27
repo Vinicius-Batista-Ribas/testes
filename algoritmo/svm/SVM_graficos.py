@@ -1,24 +1,20 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-import seaborn as sns
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import train_test_split, RandomizedSearchCV
-from sklearn.metrics import classification_report, accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 from sklearn.svm import SVC
 
 # Carregar os datasets de fake e true news
 df = pd.read_csv('./archive/dataset.csv')
 
-# Pre-processamento
+# Pré-processamento
 texts = df['preprocessed_news'].astype(str).values  # Converter o conteúdo de texto em strings
 labels = df['label'].values  # Usar a coluna de rótulo
 
 # Vetorizar os dados com TF-IDF
 vectorizer = TfidfVectorizer(max_features=3000)
 X = vectorizer.fit_transform(texts)
-
-# Dividir os dados em treino e teste
-X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.2, random_state=62)
 
 # Parâmetros para otimização do SVM
 param_dist = {
@@ -27,38 +23,60 @@ param_dist = {
     'kernel': ['linear', 'rbf', 'poly', 'sigmoid']
 }
 
-# Configurar o RandomizedSearchCV para o SVM
-svm_model = SVC()
-random_search = RandomizedSearchCV(estimator=svm_model, param_distributions=param_dist, scoring='accuracy', cv=3, verbose=2, n_jobs=-1, n_iter=10)
-random_search.fit(X_train, y_train)
+# DataFrame para armazenar os resultados
+results = pd.DataFrame(columns=['Algoritmo', 'Accuracy', 'F1-Score', 'Precision', 'Recall'])
 
-# Melhor modelo encontrado
-best_svm = random_search.best_estimator_
+# Loop para rodar o modelo 10 vezes
+for i in range(10):
+    # Dividir os dados em treino e teste
+    X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.2, random_state=i)
 
-# Fazer predições e avaliar o SVM otimizado
-y_pred_svm = best_svm.predict(X_test)
-accuracy = accuracy_score(y_test, y_pred_svm)
-recall = recall_score(y_test, y_pred_svm)
-precision = precision_score(y_test, y_pred_svm)
-f1 = f1_score(y_test, y_pred_svm)
+    # Configurar o RandomizedSearchCV para o SVM
+    svm_model = SVC()
+    random_search = RandomizedSearchCV(estimator=svm_model, param_distributions=param_dist, scoring='accuracy', cv=3, verbose=0, n_jobs=-1, n_iter=10)
+    random_search.fit(X_train, y_train)
 
-# Criar um DataFrame com as métricas
-metrics_df = pd.DataFrame({
-    'Metric': ['Accuracy', 'Recall', 'Precision', 'F1-Score'],
-    'Value': [accuracy, recall, precision, f1]
-})
+    # Melhor modelo encontrado
+    best_svm = random_search.best_estimator_
 
-# Plotar os gráficos de métricas
-plt.figure(figsize=(8, 6))
-sns.barplot(data=metrics_df, x='Metric', y='Value', palette='viridis')
+    # Fazer predições e avaliar o SVM otimizado
+    y_pred_svm = best_svm.predict(X_test)
 
-# Adicionar os valores no topo das barras
-for index, row in metrics_df.iterrows():
-    plt.text(index, row['Value'] + 0.01, f"{row['Value']:.2f}", color='black', ha="center", fontsize=12)
+    # Calcular métricas de avaliação
+    accuracy = accuracy_score(y_test, y_pred_svm)
+    f1 = f1_score(y_test, y_pred_svm)
+    precision = precision_score(y_test, y_pred_svm)
+    recall = recall_score(y_test, y_pred_svm)
 
-# Personalizar o gráfico
-plt.title('Desempenho do Modelo SVM')
+    # Adicionar os resultados ao DataFrame
+    results = results.append({
+        'Algoritmo': 'SVM',
+        'Accuracy': accuracy,
+        'F1-Score': f1,
+        'Precision': precision,
+        'Recall': recall
+    }, ignore_index=True)
+
+# Calcular a média das métricas
+mean_results = results.mean()
+
+# Salvar o DataFrame em um arquivo CSV
+results.to_csv('svm_results.csv', index=False)
+
+# Plotar as métricas em um gráfico
+plt.figure(figsize=(10, 5))
+metrics = ['Accuracy', 'F1-Score', 'Precision', 'Recall']
+colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728']  # Cores diferentes para cada métrica
+bars = plt.bar(metrics, mean_results[metrics], color=colors)
+
+# Adicionar os valores acima das barras
+for bar in bars:
+    yval = bar.get_height()
+    plt.text(bar.get_x() + bar.get_width()/2, yval, f"{yval:.2f}", ha='center', va='bottom')
+
+plt.title('Métricas Médias do Modelo SVM')
 plt.ylabel('Valor')
-plt.grid(True, axis='y', linestyle='--', alpha=0.7)
-plt.ylim(0, 1.05)
-plt.show()
+plt.ylim(0, 1)
+plt.grid(axis='y')
+plt.savefig('svm_metrics.png')  # Salvar o gráfico
+plt.show()  # Mostrar o gráfico
