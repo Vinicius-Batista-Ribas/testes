@@ -20,7 +20,7 @@ os.makedirs('algoritmo/gru/gru_txt', exist_ok=True)
 os.makedirs('algoritmo/gru/gru_matriz_confusao', exist_ok=True)
 
 # Carregar o dataset
-df = pd.read_csv('./archive/dataset.csv')
+df = pd.read_csv('../../archive/dataset.csv')
 texts = df['preprocessed_news'].astype(str).values
 labels = df['label'].values
 
@@ -37,7 +37,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.2, ra
 
 # Parâmetros
 epochs_list = list(range(5, 60, 5))
-testes = 20
+testes = 5
 saves = 8
 
 accuracy_epochs, precision_epochs, recall_epochs, f1_epochs = [], [], [], []
