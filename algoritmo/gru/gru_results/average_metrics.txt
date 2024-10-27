@@ -1,0 +1,4 @@
+Média de Acurácia: 0.9172
+Média de Precisão: 0.9171
+Média de Recall: 0.9180
+Média de F1-Score: 0.9175
