@@ -1,7 +1,7 @@
 name: SVM Model CI
 
 on:
-    workflow_dispatch:
+    workflow_dispatch: #qqqqW
 
 jobs:
     build:
