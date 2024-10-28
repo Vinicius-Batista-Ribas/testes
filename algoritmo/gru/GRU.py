@@ -1,4 +1,5 @@
 import os
+import numpy as np
 import pandas as pd
 import time
 from sklearn.model_selection import train_test_split
@@ -65,11 +66,8 @@ def plot_final_confusion_matrix(y_true, y_pred, directory):
     plt.savefig(f'{directory}/final_confusion_matrix.png')
     plt.close()
 
-def plot_metrics(epochs_list, accuracy_epochs, precision_epochs, recall_epochs, f1_epochs, directory):
+def plot_metrics(epochs_list, accuracy_epochs, precision_epochs, recall_epochs, f1_epochs, output_dir):
     """Plot and save all metrics in a single plot."""
-    if not (len(epochs_list) == len(accuracy_epochs) == len(precision_epochs) == len(recall_epochs) == len(f1_epochs)):
-        raise ValueError("Todas as listas de métricas devem ter o mesmo comprimento que epochs_list.")
-    
     plt.figure(figsize=(12, 8))
     plt.plot(epochs_list, accuracy_epochs, 'b', label='Acurácia')
     plt.plot(epochs_list, precision_epochs, 'g', label='Precisão')
@@ -79,28 +77,12 @@ def plot_metrics(epochs_list, accuracy_epochs, precision_epochs, recall_epochs, 
     plt.xlabel('Épocas')
     plt.ylabel('Métricas')
     plt.title('Métricas vs Épocas')
+    plt.grid(True)
     plt.legend()
     
     plt.tight_layout()
-    plt.savefig(f'{directory}/epochs_metrics_plot.png')
-    plt.close()
-
-def plot_test_metrics(test_num, epochs_list, accuracy_epochs, precision_epochs, recall_epochs, f1_epochs, directory):
-    """Plot and save metrics for each test."""
-    plt.figure(figsize=(12, 8))
-    plt.plot(epochs_list, accuracy_epochs, 'b', label='Acurácia')
-    plt.plot(epochs_list, precision_epochs, 'g', label='Precisão')
-    plt.plot(epochs_list, recall_epochs, 'r', label='Recall')
-    plt.plot(epochs_list, f1_epochs, 'm', label='F1-Score')
-    
-    plt.xlabel('Épocas')
-    plt.ylabel('Métricas')
-    plt.title(f'Métricas vs Épocas - Teste {test_num}')
-    plt.legend()
-    
-    plt.tight_layout()
-    plt.savefig(f'{directory}/test_{test_num}_metrics_plot.png')
-    plt.close()
+    plt.savefig(os.path.join(output_dir, 'epochs_metrics_plot.png'))
+    plt.show()
 
 def calculate_execution_time(start_time, end_time):
     """Calculate and print the execution time of the code."""
@@ -109,35 +91,10 @@ def calculate_execution_time(start_time, end_time):
     minutes, seconds = divmod(rem, 60)
     print(f"Tempo de execução: {int(hours):02}:{int(minutes):02}:{seconds:05.2f}")
 
-def save_metrics_to_file(epochs_list, accuracy_epochs, precision_epochs, recall_epochs, f1_epochs, directory):
-    """Save average metrics to a text file."""
-    avg_accuracy = sum(accuracy_epochs) / len(accuracy_epochs)
-    avg_precision = sum(precision_epochs) / len(precision_epochs)
-    avg_recall = sum(recall_epochs) / len(recall_epochs)
-    avg_f1 = sum(f1_epochs) / len(f1_epochs)
-    
-    with open(f'{directory}/average_metrics.txt', 'w') as file:
-        file.write(f'Média de Acurácia: {avg_accuracy:.4f}\n')
-        file.write(f'Média de Precisão: {avg_precision:.4f}\n')
-        file.write(f'Média de Recall: {avg_recall:.4f}\n')
-        file.write(f'Média de F1-Score: {avg_f1:.4f}\n')
-
 def save_results_to_csv(results, filepath):
     """Save results to a CSV file."""
     df = pd.DataFrame(results)
     df.to_csv(filepath, index=False)
-
-def save_average_metrics_to_csv(epochs_list, accuracy_epochs, precision_epochs, recall_epochs, f1_epochs, directory):
-    """Save average metrics for each epoch count to a CSV file."""
-    avg_metrics = {
-        'Epochs': epochs_list,
-        'Average Accuracy': [sum(accuracy_epochs) / len(accuracy_epochs)],
-        'Average Precision': [sum(precision_epochs) / len(precision_epochs)],
-        'Average Recall': [sum(recall_epochs) / len(recall_epochs)],
-        'Average F1-Score': [sum(f1_epochs) / len(f1_epochs)]
-    }
-    df = pd.DataFrame(avg_metrics)
-    df.to_csv(f'{directory}/average_metrics_per_epoch.csv', index=False)
 
 # Exemplo de uso das funções
 if __name__ == "__main__":
@@ -148,6 +105,8 @@ if __name__ == "__main__":
     max_sequence_len = 200
     epochs_list = list(range(5, 60, 5))
     results_dir = 'gru_results'
+    testes = 20  # Alterado para 2
+    saves = 8
     
     # Criar diretório para resultados
     create_directory(results_dir)
@@ -165,69 +124,94 @@ if __name__ == "__main__":
     # Dividir dados em treino e teste
     X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.2, random_state=42)
     
+    # Inicializar listas para armazenar métricas por épocas
+    accuracy_epochs = []
+    precision_epochs = []
+    recall_epochs = []
+    f1_epochs = []
+
     # Lista para armazenar resultados
     all_results = []
     final_y_true = []
     final_y_pred = []
 
-    # Executar 20 testes
-    for test_num in range(20):
-        print(f"Executando teste {test_num + 1}/20")
-        accuracy_epochs = []
-        precision_epochs = []
-        recall_epochs = []
-        f1_epochs = []
-        
-        # Treinar e avaliar o modelo para diferentes quantidades de épocas
-        for epochs in epochs_list:
-            model = build_model(max_words, max_sequence_len)
-            history = model.fit(X_train, y_train, epochs=epochs, batch_size=64, validation_data=(X_test, y_test), verbose=1)
-            
-            y_pred = (model.predict(X_test) > 0.5).astype("int32")
-            accuracy = model.evaluate(X_test, y_test, verbose=0)[1]
-            precision = precision_score(y_test, y_pred)
-            recall = recall_score(y_test, y_pred)
-            f1 = f1_score(y_test, y_pred)
-            
-            accuracy_epochs.append(accuracy)
-            precision_epochs.append(precision)
-            recall_epochs.append(recall)
-            f1_epochs.append(f1)
-            
-            cm = confusion_matrix(y_test, y_pred)
-            plot_confusion_matrix(cm, epochs, results_dir)
-            
-            final_y_true.extend(y_test)
-            final_y_pred.extend(y_pred)
-        
-        # Armazenar resultados do teste atual
-        for i, epochs in enumerate(epochs_list):
-            all_results.append({
-                'Test': test_num + 1,
-                'Epochs': epochs,
-                'Accuracy': accuracy_epochs[i],
-                'Precision': precision_epochs[i],
-                'Recall': recall_epochs[i],
-                'F1-Score': f1_epochs[i]
-            })
-        
-        # Plotar métricas para o teste atual
-        plot_test_metrics(test_num + 1, epochs_list, accuracy_epochs, precision_epochs, recall_epochs, f1_epochs, results_dir)
-        
-        # Plotar métricas
-        plot_metrics(epochs_list, accuracy_epochs, precision_epochs, recall_epochs, f1_epochs, results_dir)
-        
-        # Salvar métricas médias em um arquivo
-        save_metrics_to_file(epochs_list, accuracy_epochs, precision_epochs, recall_epochs, f1_epochs, results_dir)
-        
-        # Salvar métricas médias para cada quantidade de épocas em um arquivo CSV
-        save_average_metrics_to_csv(epochs_list, accuracy_epochs, precision_epochs, recall_epochs, f1_epochs, results_dir)
-    
-    # Salvar todos os resultados em um arquivo CSV
-    save_results_to_csv(all_results, f'{results_dir}/all_results.csv')
-    
-    # Plotar matriz de confusão final
-    plot_final_confusion_matrix(final_y_true, final_y_pred, results_dir)
-    
+    # Early stopping callback
+    early_stopping = EarlyStopping(monitor='val_loss', patience=3, restore_best_weights=True)
+
+    # Arquivo CSV para as médias
+    csv_file_path = f'algoritmo/gru/gru_csv/gru_metrics_{saves}.csv'
+    with open(csv_file_path, "w") as csv_file:
+        csv_file.write('Épocas,Média Acurácia,Média Precisão,Média Recall,Média F1-Score\n')
+
+    # Arquivo TXT para salvar resultados detalhados
+    with open(f"algoritmo/gru/gru_txt/gru_results_{saves}.txt", "a") as file:
+
+        # Loop sobre as épocas
+        for epocas in epochs_list:
+            accuracy_list, precision_list, recall_list, f1_list = [], [], [], []
+            cm_acumulada = np.zeros((2, 2), dtype=int)
+
+            avg_accuracy = avg_precision = avg_recall = avg_f1 = total_time = 0
+
+            # Loop para múltiplos testes
+            for i in range(testes):
+                print(f"Executando teste {i + 1}/{testes} para {epocas} épocas")
+                model = build_model(max_words, max_sequence_len)
+                history = model.fit(X_train, y_train, epochs=epocas, batch_size=128, validation_data=(X_test, y_test), verbose=1, callbacks=[early_stopping])
+                
+                y_pred = (model.predict(X_test) > 0.5).astype("int32")
+                accuracy = model.evaluate(X_test, y_test, verbose=0)[1]
+                precision = precision_score(y_test, y_pred)
+                recall = recall_score(y_test, y_pred)
+                f1 = f1_score(y_test, y_pred)
+                cm = confusion_matrix(y_test, y_pred)
+
+                # Salvar resultados
+                accuracy_list.append(accuracy)
+                precision_list.append(precision)
+                recall_list.append(recall)
+                f1_list.append(f1)
+                cm_acumulada += cm
+
+                # Salvar no arquivo texto
+                file.write(f"Épocas: {epocas}, Repetição: {i+1}\nAcurácia: {accuracy:.3f}\nPrecisão: {precision:.3f}\nRecall: {recall:.3f}\nF1-Score: {f1:.3f}\n\n")
+
+            # Cálculo das médias
+            avg_accuracy = np.mean(accuracy_list)
+            avg_precision = np.mean(precision_list)
+            avg_recall = np.mean(recall_list)
+            avg_f1 = np.mean(f1_list)
+
+            # Adicionar às listas de épocas
+            accuracy_epochs.append(avg_accuracy)
+            precision_epochs.append(avg_precision)
+            recall_epochs.append(avg_recall)
+            f1_epochs.append(avg_f1)
+
+            # Salvar as médias no CSV
+            with open(csv_file_path, "a") as csv_file:
+                csv_file.write(f"{epocas},{avg_accuracy:.3f},{avg_precision:.3f},{avg_recall:.3f},{avg_f1:.3f}\n")
+
+            # Salvar as médias no arquivo texto
+            file.write(f"Épocas: {epocas}\nMédia Acurácia: {avg_accuracy:.3f}\nMédia Precisão: {avg_precision:.3f}\nMédia Recall: {avg_recall:.3f}\nMédia F1-Score: {avg_f1:.3f}\nTempo total: {total_time:.2f} min\n---------------------------------\n")
+
+            # Plotar matriz de confusão média
+            cm_media = cm_acumulada / testes
+            plt.figure(figsize=(8, 6))
+            sns.heatmap(cm_media, annot=True, cmap='Blues', fmt=".0f", cbar=False)
+            plt.title(f'Média da Matriz de Confusão - Épocas: {epocas}')
+            plt.xlabel('Predito')
+            plt.ylabel('Real')
+            confusion_matrix_dir = 'algoritmo/gru/gru_matriz_confusao'
+            create_directory(confusion_matrix_dir)
+            plt.savefig(f'{confusion_matrix_dir}/confusion_matrix_{epocas}.png')
+
+    # Garantir que o diretório exista
+    output_dir = 'algoritmo/gru/gru_plots'
+    os.makedirs(output_dir, exist_ok=True)
+
+    # Gráfico das métricas por épocas
+    plot_metrics(epochs_list, accuracy_epochs, precision_epochs, recall_epochs, f1_epochs, output_dir)
+
     end_time = time.time()
     calculate_execution_time(start_time, end_time)
