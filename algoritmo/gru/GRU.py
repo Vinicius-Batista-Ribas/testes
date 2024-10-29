@@ -105,7 +105,7 @@ if __name__ == "__main__":
     max_sequence_len = 200
     epochs_list = list(range(5, 60, 5))
     results_dir = 'gru_results'
-    testes = 20  # Alterado para 2
+    testes = 20  # Alterado para 20
     saves = 8
     
     # Criar diretório para resultados
@@ -136,7 +136,7 @@ if __name__ == "__main__":
     final_y_pred = []
 
     # Early stopping callback
-    early_stopping = EarlyStopping(monitor='val_loss', patience=3, restore_best_weights=True)
+    early_stopping = EarlyStopping(monitor='val_loss', patience=60, restore_best_weights=True)
 
     # Arquivo CSV para as médias
     csv_file_path = f'algoritmo/gru/gru_csv/gru_metrics_{saves}.csv'
