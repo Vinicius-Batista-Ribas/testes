@@ -96,6 +96,10 @@ def save_results_to_csv(results, filepath):
     df = pd.DataFrame(results)
     df.to_csv(filepath, index=False)
 
+def calculate_batch_size(training_size, desired_batches):
+    """Calculate the batch size to achieve the desired number of batches per epoch."""
+    return int(np.ceil(training_size / desired_batches))
+
 # Exemplo de uso das funções
 if __name__ == "__main__":
     start_time = time.time()
@@ -107,6 +111,7 @@ if __name__ == "__main__":
     results_dir = 'gru_results'
     testes = 20  # Alterado para 20
     saves = 8
+    desired_batches = 128  # Número desejado de batches por época
     
     # Criar diretório para resultados
     create_directory(results_dir)
@@ -124,6 +129,9 @@ if __name__ == "__main__":
     # Dividir dados em treino e teste
     X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.2, random_state=42)
     
+    # Calcular o tamanho do batch para obter o número desejado de batches por época
+    batch_size = calculate_batch_size(len(X_train), desired_batches)
+    
     # Inicializar listas para armazenar métricas por épocas
     accuracy_epochs = []
     precision_epochs = []
@@ -136,15 +144,18 @@ if __name__ == "__main__":
     final_y_pred = []
 
     # Early stopping callback
-    early_stopping = EarlyStopping(monitor='val_loss', patience=60, restore_best_weights=True)
+    early_stopping = EarlyStopping(monitor='val_loss', patience=3, restore_best_weights=True)
 
     # Arquivo CSV para as médias
     csv_file_path = f'algoritmo/gru/gru_csv/gru_metrics_{saves}.csv'
+    create_directory(os.path.dirname(csv_file_path))
     with open(csv_file_path, "w") as csv_file:
         csv_file.write('Épocas,Média Acurácia,Média Precisão,Média Recall,Média F1-Score\n')
 
     # Arquivo TXT para salvar resultados detalhados
-    with open(f"algoritmo/gru/gru_txt/gru_results_{saves}.txt", "a") as file:
+    txt_file_path = f"algoritmo/gru/gru_txt/gru_results_{saves}.txt"
+    create_directory(os.path.dirname(txt_file_path))
+    with open(txt_file_path, "a") as file:
 
         # Loop sobre as épocas
         for epocas in epochs_list:
@@ -157,7 +168,7 @@ if __name__ == "__main__":
             for i in range(testes):
                 print(f"Executando teste {i + 1}/{testes} para {epocas} épocas")
                 model = build_model(max_words, max_sequence_len)
-                history = model.fit(X_train, y_train, epochs=epocas, batch_size=128, validation_data=(X_test, y_test), verbose=1, callbacks=[early_stopping])
+                history = model.fit(X_train, y_train, epochs=epocas, batch_size=batch_size, validation_data=(X_test, y_test), verbose=1, callbacks=[early_stopping])
                 
                 y_pred = (model.predict(X_test) > 0.5).astype("int32")
                 accuracy = model.evaluate(X_test, y_test, verbose=0)[1]
