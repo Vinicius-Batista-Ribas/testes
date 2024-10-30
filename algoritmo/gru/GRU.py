@@ -144,7 +144,7 @@ if __name__ == "__main__":
     final_y_pred = []
 
     # Early stopping callback
-    early_stopping = EarlyStopping(monitor='val_loss', patience=3, restore_best_weights=True)
+    early_stopping = EarlyStopping(monitor='val_loss', patience=5, restore_best_weights=True)
 
     # Arquivo CSV para as médias
     csv_file_path = f'algoritmo/gru/gru_csv/gru_metrics_{saves}.csv'
